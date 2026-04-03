@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>BioLeaf — Thuốc Trừ Sâu Sinh Học Từ Cây Địa Phương</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --green-deep: #1a3a2a;
+  --green-mid: #2d6a4f;
+  --green-bright: #40916c;
+  --green-light: #74c69d;
+  --green-pale: #d8f3dc;
+  --amber: #f4a261;
+  --amber-dark: #e76f51;
+  --cream: #faf7f0;
+  --brown: #6b4226;
+  --text-dark: #1a1a1a;
+  --text-mid: #444;
+  --text-light: #888;
+  --white: #ffffff;
+  --shadow: 0 4px 24px rgba(26,58,42,0.12);
+  --shadow-lg: 0 12px 48px rgba(26,58,42,0.2);
+  --radius: 16px;
+  --radius-sm: 8px;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Be Vietnam Pro', sans-serif;
+  background: var(--cream);
+  color: var(--text-dark);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--green-pale); }
+::-webkit-scrollbar-thumb { background: var(--green-mid); border-radius: 3px; }
+
+/* ===== NAV ===== */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index: 1000;
+  background: rgba(26,58,42,0.97);
+  backdrop-filter: blur(12px);
+  padding: 0 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 64px;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+}
+
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem; font-weight: 900;
+  color: var(--green-light);
+  letter-spacing: -0.5px;
+  display: flex; align-items: center; gap: 8px;
+  cursor: pointer;
+}
+.nav-logo span { color: var(--amber); }
+
+.nav-links {
+  display: flex; gap: 0.25rem; list-style: none; align-items: center;
+  flex-wrap: wrap;
+}
+.nav-links a {
+  color: rgba(255,255,255,0.8);
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem; font-weight: 500;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.nav-links a:hover, .nav-links a.active {
+  background: var(--green-bright);
+  color: white;
+}
+
+/* ===== HERO ===== */
+#hero {
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--green-deep) 0%, var(--green-mid) 50%, #1b4332 100%);
+  display: flex; align-items: center; justify-content: center;
+  text-align: center;
+  position: relative; overflow: hidden;
+  padding-top: 64px;
+}
+
+.hero-bg-pattern {
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 80%, rgba(116,198,157,0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(244,162,97,0.1) 0%, transparent 50%),
+    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2340916c' fill-opacity='0.08'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.hero-content { position: relative; z-index: 1; max-width: 800px; padding: 2rem; }
+
+.hero-badge {
+  display: inline-block;
+  background: rgba(244,162,97,0.2);
+  border: 1px solid rgba(244,162,97,0.4);
+  color: var(--amber);
+  padding: 6px 16px; border-radius: 100px;
+  font-size: 0.8rem; font-weight: 600;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 900; line-height: 1.1;
+  color: white;
+  margin-bottom: 1.5rem;
+}
+.hero-title em { color: var(--green-light); font-style: italic; }
+
+.hero-desc {
+  font-size: 1.1rem; color: rgba(255,255,255,0.75);
+  max-width: 560px; margin: 0 auto 2.5rem;
+}
+
+.hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+.btn-primary {
+  background: var(--amber);
+  color: var(--green-deep);
+  border: none; padding: 14px 28px;
+  border-radius: 100px;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-weight: 700; font-size: 0.95rem;
+  cursor: pointer; transition: all 0.2s;
+  text-decoration: none; display: inline-block;
+}
+.btn-primary:hover { background: var(--amber-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(231,111,81,0.4); }
+
+.btn-secondary {
+  background: transparent;
+  color: white;
+  border: 2px solid rgba(255,255,255,0.4);
+  padding: 12px 28px; border-radius: 100px;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-weight: 600; font-size: 0.95rem;
+  cursor: pointer; transition: all 0.2s;
+  text-decoration: none; display: inline-block;
+}
+.btn-secondary:hover { border-color: var(--green-light); color: var(--green-light); }
+
+/* ===== SECTIONS ===== */
+.section { padding: 80px 2rem; }
+.section-inner { max-width: 1200px; margin: 0 auto; }
+
+.section-header { text-align: center; margin-bottom: 3rem; }
+.section-tag {
+  display: inline-block;
+  background: var(--green-pale);
+  color: var(--green-mid);
+  padding: 4px 14px; border-radius: 100px;
+  font-size: 0.78rem; font-weight: 700;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 700; line-height: 1.2;
+  color: var(--green-deep);
+}
+.section-sub { color: var(--text-mid); margin-top: 0.75rem; font-size: 1rem; }
+
+/* ===== PRODUCT SECTION ===== */
+#product { background: var(--cream); }
+
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+
+.product-card {
+  background: white;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: all 0.3s;
+  cursor: pointer;
+  position: relative;
+}
+.product-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+
+.product-img {
+  height: 200px; overflow: hidden;
+  background: linear-gradient(135deg, var(--green-pale), var(--green-light));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 4rem; position: relative;
+}
+.product-img img { width:100%; height:100%; object-fit:cover; }
+.product-img .no-img { font-size: 3.5rem; opacity: 0.6; }
+
+.product-badge {
+  position: absolute; top: 12px; right: 12px;
+  background: var(--amber);
+  color: white; padding: 4px 10px;
+  border-radius: 100px; font-size: 0.72rem; font-weight: 700;
+}
+
+.product-body { padding: 1.25rem; }
+.product-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem; font-weight: 700;
+  color: var(--green-deep); margin-bottom: 0.5rem;
+}
+.product-desc { font-size: 0.88rem; color: var(--text-mid); margin-bottom: 1rem; }
+.product-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.tag {
+  background: var(--green-pale); color: var(--green-mid);
+  padding: 3px 10px; border-radius: 100px;
+  font-size: 0.75rem; font-weight: 600;
+}
+
+/* ===== INGREDIENTS ===== */
+#ingredients { background: linear-gradient(180deg, #f0faf4 0%, var(--cream) 100%); }
+
+.ingredient-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
+
+.ingredient-card {
+  background: white;
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  border-left: 4px solid var(--green-bright);
+  transition: all 0.25s;
+}
+.ingredient-card:hover { transform: translateX(4px); border-left-color: var(--amber); }
+
+.ing-icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
+.ing-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--green-deep); }
+.ing-latin { font-size: 0.8rem; color: var(--text-light); font-style: italic; margin-bottom: 0.5rem; }
+.ing-desc { font-size: 0.87rem; color: var(--text-mid); }
+.ing-props { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.75rem; }
+.ing-prop { background: #fff8f0; color: var(--amber-dark); padding: 3px 9px; border-radius: 100px; font-size: 0.73rem; font-weight: 600; }
+
+/* ===== GUIDE ===== */
+#guide { background: var(--green-deep); color: white; }
+#guide .section-tag { background: rgba(116,198,157,0.2); color: var(--green-light); }
+#guide .section-title { color: white; }
+#guide .section-sub { color: rgba(255,255,255,0.6); }
+
+.steps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
+
+.step-card {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  position: relative;
+  transition: all 0.25s;
+}
+.step-card:hover { background: rgba(255,255,255,0.12); transform: translateY(-4px); }
+
+.step-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem; font-weight: 900;
+  color: var(--green-light); opacity: 0.3;
+  position: absolute; top: 1rem; right: 1.25rem;
+  line-height: 1;
+}
+.step-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--green-light); }
+.step-desc { font-size: 0.87rem; color: rgba(255,255,255,0.7); line-height: 1.7; }
+
+/* ===== COMPARE ===== */
+#compare { background: var(--cream); }
+
+.compare-table-wrap { overflow-x: auto; border-radius: var(--radius); box-shadow: var(--shadow-lg); }
+
+.compare-table {
+  width: 100%; border-collapse: collapse;
+  background: white;
+}
+.compare-table th {
+  padding: 1.25rem 1.5rem;
+  font-size: 0.95rem; font-weight: 700;
+}
+.compare-table th:nth-child(1) { text-align: left; color: var(--text-mid); background: #f8f8f8; width: 30%; }
+.compare-table th:nth-child(2) { background: var(--green-mid); color: white; text-align: center; }
+.compare-table th:nth-child(3) { background: #c0392b; color: white; text-align: center; }
+
+.compare-table td {
+  padding: 1rem 1.5rem;
+  font-size: 0.9rem; border-bottom: 1px solid #f0f0f0;
+}
+.compare-table td:nth-child(1) { font-weight: 600; color: var(--text-dark); }
+.compare-table td:nth-child(2) { text-align: center; color: var(--green-mid); }
+.compare-table td:nth-child(3) { text-align: center; color: #c0392b; }
+.compare-table tr:hover td { background: #fafff8; }
+
+.ico-good { color: var(--green-bright); font-size: 1.2rem; }
+.ico-bad { color: #e74c3c; font-size: 1.2rem; }
+.ico-mid { color: var(--amber); font-size: 1.2rem; }
+
+/* ===== LOOKUP TABS ===== */
+#lookup { background: linear-gradient(180deg, var(--cream) 0%, #e8f5ed 100%); }
+
+.lookup-tabs { display: flex; gap: 0.5rem; margin-bottom: 2rem; flex-wrap: wrap; }
+.tab-btn {
+  padding: 10px 20px;
+  border: 2px solid var(--green-mid);
+  background: transparent;
+  color: var(--green-mid);
+  border-radius: 100px;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-weight: 600; font-size: 0.9rem;
+  cursor: pointer; transition: all 0.2s;
+}
+.tab-btn.active, .tab-btn:hover { background: var(--green-mid); color: white; }
+
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+.search-bar {
+  display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap;
+}
+.search-input {
+  flex: 1; min-width: 200px;
+  padding: 12px 18px;
+  border: 2px solid var(--green-pale);
+  border-radius: 100px;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 0.95rem;
+  outline: none; transition: all 0.2s;
+  background: white;
+}
+.search-input:focus { border-color: var(--green-bright); box-shadow: 0 0 0 4px rgba(64,145,108,0.1); }
+
+.btn-search {
+  background: var(--green-mid);
+  color: white; border: none;
+  padding: 12px 24px; border-radius: 100px;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-weight: 600; cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-search:hover { background: var(--green-deep); }
+
+.results-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+
+.result-card {
+  background: white;
+  border-radius: var(--radius-sm);
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+  border-top: 3px solid var(--green-bright);
+  transition: all 0.2s;
+}
+.result-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.result-card h4 { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--green-deep); margin-bottom: 0.4rem; }
+.result-card p { font-size: 0.85rem; color: var(--text-mid); margin-bottom: 0.5rem; }
+.result-meta { font-size: 0.78rem; color: var(--text-light); }
+
+/* ===== ADMIN PANEL ===== */
+#admin { background: white; border-top: 4px solid var(--green-mid); }
+
+.admin-grid { display: grid; grid-template-columns: 250px 1fr; gap: 2rem; }
+@media(max-width:768px){ .admin-grid { grid-template-columns: 1fr; } }
+
+.admin-sidebar {
+  background: var(--green-deep);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  color: white;
+}
+.admin-sidebar h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: 1.5rem; color: var(--green-light); }
+
+.admin-menu { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+.admin-menu li a {
+  display: flex; align-items: center; gap: 0.75rem;
+  padding: 10px 14px;
+  color: rgba(255,255,255,0.75);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem; font-weight: 500;
+  transition: all 0.2s;
+}
+.admin-menu li a:hover, .admin-menu li a.active {
+  background: rgba(116,198,157,0.2); color: var(--green-light);
+}
+
+.admin-main { }
+
+.admin-panel { display: none; }
+.admin-panel.active { display: block; }
+
+.admin-panel h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem; color: var(--green-deep);
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--green-pale);
+}
+
+.form-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+
+.form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+.form-group label { font-size: 0.85rem; font-weight: 600; color: var(--text-mid); }
+.form-group input, .form-group textarea, .form-group select {
+  padding: 10px 14px;
+  border: 2px solid #e8e8e8;
+  border-radius: var(--radius-sm);
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 0.9rem;
+  outline: none; transition: all 0.2s;
+  background: white;
+}
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+  border-color: var(--green-bright);
+  box-shadow: 0 0 0 4px rgba(64,145,108,0.1);
+}
+.form-group textarea { min-height: 100px; resize: vertical; }
+.form-group.full { grid-column: 1/-1; }
+
+.upload-zone {
+  border: 2px dashed var(--green-light);
+  border-radius: var(--radius);
+  padding: 2rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: var(--green-pale);
+  position: relative;
+}
+.upload-zone:hover { border-color: var(--green-mid); background: #c8eed8; }
+.upload-zone input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.upload-zone .upload-icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+.upload-zone p { font-size: 0.9rem; color: var(--text-mid); }
+.upload-zone small { color: var(--text-light); font-size: 0.8rem; }
+
+.btn-add {
+  background: var(--green-mid);
+  color: white; border: none;
+  padding: 12px 24px; border-radius: var(--radius-sm);
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-weight: 600; cursor: pointer;
+  transition: all 0.2s; font-size: 0.95rem;
+}
+.btn-add:hover { background: var(--green-deep); transform: translateY(-1px); }
+
+.data-table { width: 100%; border-collapse: collapse; margin-top: 1.5rem; }
+.data-table th {
+  background: var(--green-deep); color: white;
+  padding: 10px 14px; text-align: left;
+  font-size: 0.82rem; font-weight: 600;
+}
+.data-table td {
+  padding: 10px 14px;
+  font-size: 0.85rem;
+  border-bottom: 1px solid #f0f0f0;
+  color: var(--text-mid);
+}
+.data-table tr:hover td { background: #f8fff4; }
+
+.btn-edit { background: var(--green-pale); color: var(--green-mid); border: none; padding: 4px 12px; border-radius: 6px; cursor: pointer; font-size: 0.78rem; font-weight: 600; }
+.btn-delete { background: #ffe8e8; color: #c0392b; border: none; padding: 4px 12px; border-radius: 6px; cursor: pointer; font-size: 0.78rem; font-weight: 600; margin-left: 4px; }
+
+/* ===== IMPORT JSON ===== */
+.import-box {
+  background: var(--green-pale);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-top: 1.5rem;
+}
+.import-box h4 { font-weight: 700; color: var(--green-deep); margin-bottom: 0.75rem; }
+.import-box textarea {
+  width: 100%; min-height: 140px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.82rem; resize: vertical;
+  padding: 10px; border: 2px solid var(--green-light);
+  border-radius: var(--radius-sm);
+  outline: none;
+}
+.import-box textarea:focus { border-color: var(--green-mid); }
+
+/* ===== TOAST ===== */
+.toast {
+  position: fixed; bottom: 2rem; right: 2rem;
+  background: var(--green-mid); color: white;
+  padding: 14px 24px; border-radius: var(--radius-sm);
+  font-size: 0.9rem; font-weight: 600;
+  transform: translateY(100px); opacity: 0;
+  transition: all 0.35s; z-index: 9999;
+  box-shadow: var(--shadow-lg);
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast.error { background: #c0392b; }
+
+/* ===== MODAL ===== */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 9000;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.25s;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal-box {
+  background: white;
+  border-radius: var(--radius);
+  padding: 2rem;
+  max-width: 600px; width: 90%;
+  max-height: 85vh; overflow-y: auto;
+  transform: scale(0.9); transition: transform 0.25s;
+}
+.modal-overlay.open .modal-box { transform: scale(1); }
+.modal-close { float:right; background:none; border:none; font-size:1.4rem; cursor:pointer; color: var(--text-light); }
+.modal-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--green-deep); margin-bottom: 1rem; }
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--green-deep);
+  color: rgba(255,255,255,0.6);
+  text-align: center;
+  padding: 2rem;
+  font-size: 0.85rem;
+}
+footer strong { color: var(--green-light); }
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px) {
+  nav { padding: 0 1rem; }
+  .nav-links { display: none; }
+  .section { padding: 60px 1.25rem; }
+  .hero-btns { flex-direction: column; align-items: center; }
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(30px); }
+  to { opacity:1; transform:translateY(0); }
+}
+.animate { animation: fadeUp 0.6s ease forwards; }
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+
+.stat-row {
+  display: flex; gap: 2rem; justify-content: center;
+  flex-wrap: wrap; margin-top: 3rem;
+}
+.stat-item { text-align: center; }
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem; font-weight: 900;
+  color: var(--green-light); line-height: 1;
+}
+.stat-label { font-size: 0.85rem; color: rgba(255,255,255,0.6); margin-top: 0.25rem; }
+
+.img-preview-wrap { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.75rem; }
+.img-preview {
+  width: 80px; height: 80px; object-fit: cover;
+  border-radius: 8px; border: 2px solid var(--green-light);
+}
+.file-chip {
+  background: var(--green-pale);
+  padding: 6px 12px; border-radius: 100px;
+  font-size: 0.78rem; color: var(--green-mid); font-weight: 600;
+  display: flex; align-items: center; gap: 6px;
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="scrollTo(0,0)">🌿 Bio<span>Leaf</span></div>
+  <ul class="nav-links">
+    <li><a href="#product" class="active">Sản Phẩm</a></li>
+    <li><a href="#ingredients">Thành Phần</a></li>
+    <li><a href="#guide">Hướng Dẫn</a></li>
+    <li><a href="#compare">So Sánh</a></li>
+    <li><a href="#lookup">Tra Cứu</a></li>
+    <li><a href="#admin">Quản Lý DB</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🌱 100% Thiên Nhiên • An Toàn • Hiệu Quả</div>
+    <h1 class="hero-title animate">Thuốc Trừ Sâu<br/><em>Sinh Học</em> Từ<br/>Cây Địa Phương</h1>
+    <p class="hero-desc animate delay-1">Giải pháp bảo vệ cây trồng thân thiện môi trường, chiết xuất từ các loài thực vật bản địa Đồng Tháp & ĐBSCL.</p>
+    <div class="hero-btns animate delay-2">
+      <a href="#product" class="btn-primary">🔬 Xem Sản Phẩm</a>
+      <a href="#lookup" class="btn-secondary">🔍 Tra Cứu Sâu Bệnh</a>
+    </div>
+    <div class="stat-row animate delay-3">
+      <div class="stat-item"><div class="stat-num" id="stat-product">0</div><div class="stat-label">Sản phẩm</div></div>
+      <div class="stat-item"><div class="stat-num" id="stat-ing">0</div><div class="stat-label">Thành phần</div></div>
+      <div class="stat-item"><div class="stat-num" id="stat-pest">0</div><div class="stat-label">Loại sâu bệnh</div></div>
+      <div class="stat-item"><div class="stat-num" id="stat-herb">0</div><div class="stat-label">Cây thuốc</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="section" id="product">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-tag">🧪 Danh Mục</span>
+      <h2 class="section-title">Giới Thiệu Sản Phẩm</h2>
+      <p class="section-sub">Các sản phẩm thuốc trừ sâu sinh học được bào chế từ nguyên liệu địa phương</p>
+    </div>
+    <div class="product-grid" id="product-grid">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- INGREDIENTS -->
+<section class="section" id="ingredients">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-tag">🌿 Nguyên Liệu</span>
+      <h2 class="section-title">Thành Phần Từ Cây Địa Phương</h2>
+      <p class="section-sub">Chiết xuất từ các loài thực vật bản địa vùng đồng bằng sông Cửu Long</p>
+    </div>
+    <div class="ingredient-grid" id="ingredient-grid">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- GUIDE -->
+<section class="section" id="guide">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-tag">📋 Hướng Dẫn</span>
+      <h2 class="section-title">Hướng Dẫn Sử Dụng</h2>
+      <p class="section-sub">Các bước sử dụng đúng cách để đạt hiệu quả tối đa</p>
+    </div>
+    <div class="steps-grid" id="guide-grid">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section class="section" id="compare">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-tag">⚖️ So Sánh</span>
+      <h2 class="section-title">Sinh Học vs Hóa Học</h2>
+      <p class="section-sub">Tại sao nên chọn thuốc trừ sâu sinh học?</p>
+    </div>
+    <div class="compare-table-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Tiêu Chí</th>
+            <th>🌿 Thuốc Sinh Học</th>
+            <th>☠️ Thuốc Hóa Học</th>
+          </tr>
+        </thead>
+        <tbody id="compare-tbody">
+          <!-- Populated by JS -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- LOOKUP -->
+<section class="section" id="lookup">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-tag">🔍 Tra Cứu</span>
+      <h2 class="section-title">Tra Cứu Thông Tin</h2>
+      <p class="section-sub">Tìm kiếm thông tin về sâu bệnh và cây thuốc</p>
+    </div>
+    <div class="lookup-tabs">
+      <button class="tab-btn active" onclick="switchTab('pest')">🐛 Sâu Bệnh</button>
+      <button class="tab-btn" onclick="switchTab('herb')">🌱 Cây Thuốc</button>
+    </div>
+
+    <!-- PEST TAB -->
+    <div class="tab-content active" id="tab-pest">
+      <div class="search-bar">
+        <input class="search-input" id="pest-search" type="text" placeholder="Tìm tên sâu, loại cây bị hại..."/>
+        <button class="btn-search" onclick="searchPest()">Tìm Kiếm</button>
+      </div>
+      <div class="results-grid" id="pest-results"></div>
+    </div>
+
+    <!-- HERB TAB -->
+    <div class="tab-content" id="tab-herb">
+      <div class="search-bar">
+        <input class="search-input" id="herb-search" type="text" placeholder="Tìm tên cây thuốc, công dụng..."/>
+        <button class="btn-search" onclick="searchHerb()">Tìm Kiếm</button>
+      </div>
+      <div class="results-grid" id="herb-results"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ADMIN -->
+<section class="section" id="admin">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-tag">⚙️ Quản Lý</span>
+      <h2 class="section-title">Quản Lý Database</h2>
+      <p class="section-sub">Thêm, sửa, xóa dữ liệu và import từ bên ngoài</p>
+    </div>
+
+    <div class="admin-grid">
+      <!-- Sidebar -->
+      <div class="admin-sidebar">
+        <h3>📂 Danh Mục</h3>
+        <ul class="admin-menu">
+          <li><a href="#" class="active" onclick="openAdmin('panel-product', this)">🧪 Sản Phẩm</a></li>
+          <li><a href="#" onclick="openAdmin('panel-ing', this)">🌿 Thành Phần</a></li>
+          <li><a href="#" onclick="openAdmin('panel-guide', this)">📋 Hướng Dẫn</a></li>
+          <li><a href="#" onclick="openAdmin('panel-pest', this)">🐛 Sâu Bệnh</a></li>
+          <li><a href="#" onclick="openAdmin('panel-herb', this)">🌱 Cây Thuốc</a></li>
+          <li><a href="#" onclick="openAdmin('panel-compare', this)">⚖️ So Sánh</a></li>
+          <li><a href="#" onclick="openAdmin('panel-import', this)">📤 Import JSON</a></li>
+          <li><a href="#" onclick="openAdmin('panel-export', this)">📥 Export DB</a></li>
+        </ul>
+      </div>
+
+      <!-- Main panels -->
+      <div class="admin-main">
+
+        <!-- PRODUCT PANEL -->
+        <div class="admin-panel active" id="panel-product">
+          <h3>🧪 Thêm / Sửa Sản Phẩm</h3>
+          <div class="form-grid">
+            <div class="form-group"><label>Tên sản phẩm *</label><input type="text" id="p-name" placeholder="VD: BioLeaf Pro"/></div>
+            <div class="form-group"><label>Danh mục</label>
+              <select id="p-cat">
+                <option>Trừ sâu</option><option>Trừ nấm</option><option>Trừ nhện</option><option>Đa dụng</option>
+              </select>
+            </div>
+            <div class="form-group full"><label>Mô tả *</label><textarea id="p-desc" placeholder="Mô tả sản phẩm..."></textarea></div>
+            <div class="form-group"><label>Tags (phân cách bằng dấu phẩy)</label><input type="text" id="p-tags" placeholder="an toàn, hữu cơ"/></div>
+            <div class="form-group"><label>Badge (nổi bật)</label><input type="text" id="p-badge" placeholder="VD: Bestseller"/></div>
+          </div>
+          <div class="upload-zone" id="p-upload-zone">
+            <input type="file" id="p-files" multiple accept="image/*,application/pdf,.doc,.docx" onchange="handleFiles('p','p-files')"/>
+            <div class="upload-icon">📎</div>
+            <p><strong>Kéo thả hoặc nhấp để chọn file</strong></p>
+            <small>Hình ảnh, PDF, Word — tất cả định dạng đều được hỗ trợ</small>
+          </div>
+          <div id="p-file-preview" class="img-preview-wrap" style="margin-top:0.75rem;"></div>
+          <br/>
+          <button class="btn-add" onclick="addProduct()">+ Thêm Sản Phẩm</button>
+          <div style="overflow-x:auto; margin-top:1.5rem;">
+            <table class="data-table" id="product-admin-table">
+              <thead><tr><th>Tên</th><th>Danh Mục</th><th>Files</th><th>Hành Động</th></tr></thead>
+              <tbody id="product-admin-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- INGREDIENT PANEL -->
+        <div class="admin-panel" id="panel-ing">
+          <h3>🌿 Thêm / Sửa Thành Phần</h3>
+          <div class="form-grid">
+            <div class="form-group"><label>Tên thành phần *</label><input type="text" id="i-name" placeholder="VD: Lá Neem"/></div>
+            <div class="form-group"><label>Tên khoa học</label><input type="text" id="i-latin" placeholder="VD: Azadirachta indica"/></div>
+            <div class="form-group"><label>Icon (emoji)</label><input type="text" id="i-icon" placeholder="🌿" maxlength="4"/></div>
+            <div class="form-group full"><label>Mô tả</label><textarea id="i-desc" placeholder="Mô tả đặc tính..."></textarea></div>
+            <div class="form-group"><label>Đặc tính (phân cách bằng dấu phẩy)</label><input type="text" id="i-props" placeholder="Kháng nấm, Xua đuổi sâu"/></div>
+          </div>
+          <div class="upload-zone">
+            <input type="file" id="i-files" multiple accept="image/*" onchange="handleFiles('i','i-files')"/>
+            <div class="upload-icon">🌿</div>
+            <p><strong>Upload hình ảnh thành phần</strong></p>
+            <small>JPG, PNG, WebP</small>
+          </div>
+          <div id="i-file-preview" class="img-preview-wrap" style="margin-top:0.75rem;"></div>
+          <br/>
+          <button class="btn-add" onclick="addIngredient()">+ Thêm Thành Phần</button>
+          <div style="overflow-x:auto; margin-top:1.5rem;">
+            <table class="data-table"><thead><tr><th>Icon</th><th>Tên</th><th>Khoa học</th><th>Đặc tính</th><th>Hành Động</th></tr></thead>
+            <tbody id="ing-admin-body"></tbody></table>
+          </div>
+        </div>
+
+        <!-- GUIDE PANEL -->
+        <div class="admin-panel" id="panel-guide">
+          <h3>📋 Thêm Bước Hướng Dẫn</h3>
+          <div class="form-grid">
+            <div class="form-group"><label>Tiêu đề bước *</label><input type="text" id="g-title" placeholder="VD: Pha chế dung dịch"/></div>
+            <div class="form-group"><label>Số thứ tự</label><input type="number" id="g-num" placeholder="1" min="1"/></div>
+            <div class="form-group full"><label>Nội dung *</label><textarea id="g-desc" placeholder="Hướng dẫn chi tiết..."></textarea></div>
+          </div>
+          <button class="btn-add" onclick="addGuide()">+ Thêm Bước</button>
+          <div style="overflow-x:auto; margin-top:1.5rem;">
+            <table class="data-table"><thead><tr><th>#</th><th>Tiêu đề</th><th>Nội dung</th><th>Hành Động</th></tr></thead>
+            <tbody id="guide-admin-body"></tbody></table>
+          </div>
+        </div>
+
+        <!-- PEST PANEL -->
+        <div class="admin-panel" id="panel-pest">
+          <h3>🐛 Thêm Thông Tin Sâu Bệnh</h3>
+          <div class="form-grid">
+            <div class="form-group"><label>Tên sâu/bệnh *</label><input type="text" id="pe-name" placeholder="VD: Rầy nâu"/></div>
+            <div class="form-group"><label>Cây bị hại</label><input type="text" id="pe-plant" placeholder="VD: Lúa, Rau màu"/></div>
+            <div class="form-group full"><label>Triệu chứng</label><textarea id="pe-symptom" placeholder="Mô tả triệu chứng..."></textarea></div>
+            <div class="form-group full"><label>Biện pháp phòng trị (sinh học)</label><textarea id="pe-treatment" placeholder="Hướng dẫn xử lý..."></textarea></div>
+          </div>
+          <div class="upload-zone">
+            <input type="file" id="pe-files" multiple accept="image/*" onchange="handleFiles('pe','pe-files')"/>
+            <div class="upload-icon">🐛</div>
+            <p><strong>Upload hình ảnh minh họa</strong></p>
+          </div>
+          <div id="pe-file-preview" class="img-preview-wrap" style="margin-top:0.75rem;"></div>
+          <br/>
+          <button class="btn-add" onclick="addPest()">+ Thêm Sâu Bệnh</button>
+          <div style="overflow-x:auto; margin-top:1.5rem;">
+            <table class="data-table"><thead><tr><th>Tên</th><th>Cây bị hại</th><th>Hành Động</th></tr></thead>
+            <tbody id="pest-admin-body"></tbody></table>
+          </div>
+        </div>
+
+        <!-- HERB PANEL -->
+        <div class="admin-panel" id="panel-herb">
+          <h3>🌱 Thêm Cây Thuốc</h3>
+          <div class="form-grid">
+            <div class="form-group"><label>Tên cây *</label><input type="text" id="h-name" placeholder="VD: Cây Sả"/></div>
+            <div class="form-group"><label>Tên khoa học</label><input type="text" id="h-latin" placeholder="VD: Cymbopogon citratus"/></div>
+            <div class="form-group"><label>Vùng phân bố</label><input type="text" id="h-region" placeholder="VD: ĐBSCL, Đồng Tháp"/></div>
+            <div class="form-group full"><label>Công dụng</label><textarea id="h-uses" placeholder="Công dụng của cây thuốc..."></textarea></div>
+          </div>
+          <div class="upload-zone">
+            <input type="file" id="h-files" multiple accept="image/*" onchange="handleFiles('h','h-files')"/>
+            <div class="upload-icon">🌱</div>
+            <p><strong>Upload hình ảnh cây thuốc</strong></p>
+          </div>
+          <div id="h-file-preview" class="img-preview-wrap" style="margin-top:0.75rem;"></div>
+          <br/>
+          <button class="btn-add" onclick="addHerb()">+ Thêm Cây Thuốc</button>
+          <div style="overflow-x:auto; margin-top:1.5rem;">
+            <table class="data-table"><thead><tr><th>Tên</th><th>Khoa học</th><th>Vùng</th><th>Hành Động</th></tr></thead>
+            <tbody id="herb-admin-body"></tbody></table>
+          </div>
+        </div>
+
+        <!-- COMPARE PANEL -->
+        <div class="admin-panel" id="panel-compare">
+          <h3>⚖️ Thêm Tiêu Chí So Sánh</h3>
+          <div class="form-grid">
+            <div class="form-group"><label>Tiêu chí *</label><input type="text" id="c-crit" placeholder="VD: An toàn với người"/></div>
+            <div class="form-group"><label>Thuốc sinh học</label><input type="text" id="c-bio" placeholder="VD: ✅ Rất an toàn"/></div>
+            <div class="form-group"><label>Thuốc hóa học</label><input type="text" id="c-chem" placeholder="VD: ❌ Độc hại cao"/></div>
+          </div>
+          <p style="font-size:0.82rem;color:var(--text-light);margin-bottom:0.75rem;">Gợi ý: dùng ✅ cho tốt, ❌ cho xấu, ⚠️ cho trung bình</p>
+          <button class="btn-add" onclick="addCompare()">+ Thêm Tiêu Chí</button>
+          <div style="overflow-x:auto; margin-top:1.5rem;">
+            <table class="data-table"><thead><tr><th>Tiêu Chí</th><th>Sinh Học</th><th>Hóa Học</th><th>Xóa</th></tr></thead>
+            <tbody id="compare-admin-body"></tbody></table>
+          </div>
+        </div>
+
+        <!-- IMPORT JSON PANEL -->
+        <div class="admin-panel" id="panel-import">
+          <h3>📤 Import Dữ Liệu JSON</h3>
+          <p style="color:var(--text-mid);font-size:0.9rem;margin-bottom:1rem;">Paste JSON hoặc upload file .json để import dữ liệu hàng loạt vào hệ thống.</p>
+          <div style="margin-bottom:1rem;">
+            <label style="display:inline-block;padding:10px 20px;background:var(--green-pale);color:var(--green-mid);border-radius:8px;cursor:pointer;font-weight:600;font-size:0.9rem;">
+              📁 Chọn File JSON
+              <input type="file" accept=".json" style="display:none" onchange="loadJsonFile(event)"/>
+            </label>
+          </div>
+          <div class="import-box">
+            <h4>Paste JSON trực tiếp</h4>
+            <p style="font-size:0.8rem;color:var(--text-light);margin-bottom:0.5rem;">
+              Định dạng: <code>{"products":[...], "ingredients":[...], "pests":[...], "herbs":[...]}</code>
+            </p>
+            <textarea id="import-json" placeholder='{"products": [{"name": "Tên sản phẩm", "desc": "Mô tả", "category": "Trừ sâu", "tags": ["an toàn"], "badge": ""}], "ingredients": [], "pests": [], "herbs": []}'></textarea>
+          </div>
+          <br/>
+          <button class="btn-add" onclick="importJSON()">📤 Import Dữ Liệu</button>
+          <button class="btn-add" style="background:#888;margin-left:0.5rem;" onclick="showSampleJSON()">📋 Xem Mẫu JSON</button>
+        </div>
+
+        <!-- EXPORT PANEL -->
+        <div class="admin-panel" id="panel-export">
+          <h3>📥 Export Toàn Bộ Database</h3>
+          <p style="color:var(--text-mid);margin-bottom:1.5rem;font-size:0.9rem;">Tải xuống toàn bộ dữ liệu dạng JSON để sao lưu hoặc chia sẻ.</p>
+          <div style="background:#f8fff4;border-radius:var(--radius);padding:1.5rem;border:2px solid var(--green-pale);">
+            <div id="db-stats" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1rem;margin-bottom:1.5rem;"></div>
+            <button class="btn-add" onclick="exportJSON()">📥 Tải Xuống JSON</button>
+          </div>
+        </div>
+
+      </div><!-- /admin-main -->
+    </div><!-- /admin-grid -->
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>🌿 <strong>BioLeaf</strong> — Thuốc Trừ Sâu Sinh Học Từ Cây Địa Phương</p>
+  <p style="margin-top:0.5rem;font-size:0.78rem;">Đồng Tháp • Đồng Bằng Sông Cửu Long • Việt Nam</p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal-box" id="modal-box">
+    <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    <h3 class="modal-title" id="modal-title"></h3>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================================================
+// DATABASE (localStorage)
+// ============================================================
+const KEYS = { products:'bl_products', ingredients:'bl_ingredients', guides:'bl_guides', pests:'bl_pests', herbs:'bl_herbs', compare:'bl_compare' };
+
+function loadDB(key) {
+  try { return JSON.parse(localStorage.getItem(KEYS[key])) || []; } catch { return []; }
+}
+function saveDB(key, data) {
+  localStorage.setItem(KEYS[key], JSON.stringify(data));
+}
+
+// ---- SEED DATA ----
+function seedIfEmpty() {
+  if (!loadDB('products').length) {
+    saveDB('products', [
+      { id: 1, name: 'BioLeaf Neem Pro', desc: 'Thuốc trừ sâu chiết xuất từ hạt Neem, hiệu quả trên nhiều loại sâu miệng nhai và chích hút.', category: 'Trừ sâu', tags: ['an toàn', 'hữu cơ', 'rộng phổ'], badge: 'Bestseller', files: [], images: [] },
+      { id: 2, name: 'BioLeaf Citrus Shield', desc: 'Sản phẩm từ tinh dầu Sả & Bưởi, phòng trừ sâu tơ, bọ trĩ hiệu quả trên rau màu.', category: 'Trừ sâu', tags: ['tinh dầu', 'rau màu', 'thơm'], badge: 'Mới', files: [], images: [] },
+      { id: 3, name: 'BioLeaf AntiFungal', desc: 'Chiết xuất từ lá Chè, Trầu không — phòng trị nấm đốm lá, thối rễ cho lúa và rau.', category: 'Trừ nấm', tags: ['kháng nấm', 'lúa', 'rau'], badge: '', files: [], images: [] },
+    ]);
+  }
+  if (!loadDB('ingredients').length) {
+    saveDB('ingredients', [
+      { id:1, name:'Lá Neem', latin:'Azadirachta indica', icon:'🌿', desc:'Chứa Azadirachtin mạnh, ức chế sinh trưởng và xua đuổi nhiều loại sâu hại.', props:['Azadirachtin','Kháng sâu','Ức chế lột xác'], images:[] },
+      { id:2, name:'Cây Sả', latin:'Cymbopogon citratus', icon:'🌾', desc:'Tinh dầu Citronella xua đuổi côn trùng và có tính kháng nấm nhẹ.', props:['Citronella','Xua côn trùng','Kháng nấm'], images:[] },
+      { id:3, name:'Lá Trầu Không', latin:'Piper betle', icon:'🍃', desc:'Có tính kháng khuẩn, kháng nấm mạnh, sử dụng phòng bệnh thối rễ hiệu quả.', props:['Kháng nấm','Kháng khuẩn','Phenol'], images:[] },
+      { id:4, name:'Hạt Bưởi', latin:'Citrus maxima', icon:'🍋', desc:'Chiết xuất hạt bưởi chứa limonene, hoạt tính cao chống bọ trĩ và rệp sáp.', props:['Limonene','Chống rệp','An toàn thực phẩm'], images:[] },
+    ]);
+  }
+  if (!loadDB('guides').length) {
+    saveDB('guides', [
+      { id:1, num:1, title:'Đọc kỹ nhãn hướng dẫn', desc:'Kiểm tra tỷ lệ pha chế, loại sâu bệnh mục tiêu và thời gian cách ly trước thu hoạch.' },
+      { id:2, num:2, title:'Pha chế đúng liều lượng', desc:'Dùng nước sạch, pha đúng tỷ lệ khuyến cáo (thường 10-20ml/lít). Không tự ý tăng liều.' },
+      { id:3, num:3, title:'Phun vào buổi sáng sớm hoặc chiều mát', desc:'Tránh phun lúc trời nắng gắt (10h-14h) và trước khi mưa. Nhiệt độ lý tưởng 20–30°C.' },
+      { id:4, num:4, title:'Phun đều và đúng kỹ thuật', desc:'Phun đều hai mặt lá, đặc biệt mặt dưới lá nơi sâu thường trú ẩn. Giữ khoảng cách 30–40cm.' },
+      { id:5, num:5, title:'Lưu trữ đúng cách', desc:'Đậy kín, để nơi thoáng mát, tránh ánh nắng trực tiếp và xa tầm tay trẻ em.' },
+    ]);
+  }
+  if (!loadDB('pests').length) {
+    saveDB('pests', [
+      { id:1, name:'Rầy Nâu', plant:'Lúa', symptom:'Lá vàng, cây lúa héo từ gốc (cháy rầy). Rầy bám dày gốc lúa.', treatment:'Phun BioLeaf Neem Pro pha 15ml/lít, phun sáng sớm. Kết hợp thả thiên địch.', images:[] },
+      { id:2, name:'Sâu Tơ', plant:'Rau cải, bắp cải', symptom:'Lá bị gặm thủng nhiều lỗ, sâu nhỏ màu xanh di chuyển nhanh.', treatment:'Phun BioLeaf Citrus Shield 20ml/lít. Luân phiên sản phẩm để tránh kháng thuốc.', images:[] },
+      { id:3, name:'Nấm Đốm Lá', plant:'Lúa, rau màu', symptom:'Lá xuất hiện đốm nâu hoặc xám, lan rộng dần. Ảnh hưởng quang hợp.', treatment:'Phun BioLeaf AntiFungal 15ml/lít. Cắt bỏ lá bệnh trước khi phun.', images:[] },
+    ]);
+  }
+  if (!loadDB('herbs').length) {
+    saveDB('herbs', [
+      { id:1, name:'Cây Neem', latin:'Azadirachta indica', region:'Bình Thuận, Ninh Thuận', uses:'Nguồn Azadirachtin tự nhiên mạnh nhất, dùng làm thuốc trừ sâu sinh học, chữa bệnh ngoài da, kháng khuẩn.', images:[] },
+      { id:2, name:'Cây Sả Chanh', latin:'Cymbopogon citratus', region:'Toàn ĐBSCL', uses:'Tinh dầu Citronella xua đuổi muỗi và sâu hại. Phổ biến tại Đồng Tháp, An Giang.', images:[] },
+      { id:3, name:'Trầu Không', latin:'Piper betle', region:'Đồng Tháp, Tiền Giang', uses:'Kháng nấm, kháng khuẩn. Dùng phòng bệnh cây trồng và y học cổ truyền.', images:[] },
+    ]);
+  }
+  if (!loadDB('compare').length) {
+    saveDB('compare', [
+      { id:1, criteria:'An toàn với người & vật nuôi', bio:'✅ Rất an toàn', chem:'❌ Độc hại, cần bảo hộ' },
+      { id:2, criteria:'Tác động lên môi trường', bio:'✅ Phân hủy nhanh, không tích lũy', chem:'❌ Tồn lưu lâu, ô nhiễm đất-nước' },
+      { id:3, criteria:'Thời gian cách ly', bio:'✅ 0–3 ngày', chem:'⚠️ 7–21 ngày' },
+      { id:4, criteria:'Hiệu quả tức thì', bio:'⚠️ Chậm hơn 1–2 ngày', chem:'✅ Nhanh (24–48h)' },
+      { id:5, criteria:'Nguy cơ kháng thuốc', bio:'✅ Thấp', chem:'❌ Cao nếu dùng nhiều' },
+      { id:6, criteria:'Chi phí', bio:'⚠️ Tương đương hoặc cao hơn', chem:'✅ Thường rẻ hơn' },
+      { id:7, criteria:'Chứng nhận hữu cơ', bio:'✅ Được chấp nhận', chem:'❌ Không được phép' },
+      { id:8, criteria:'Ảnh hưởng đến thiên địch', bio:'✅ Rất ít hoặc không', chem:'❌ Tiêu diệt thiên địch' },
+    ]);
+  }
+}
+
+// ============================================================
+// RENDER FUNCTIONS
+// ============================================================
+function renderProducts() {
+  const data = loadDB('products');
+  const grid = document.getElementById('product-grid');
+  grid.innerHTML = data.length ? data.map(p => `
+    <div class="product-card" onclick="openProductModal(${p.id})">
+      <div class="product-img">
+        ${p.images && p.images[0] ? `<img src="${p.images[0]}" alt="${p.name}"/>` : `<div class="no-img">🧪</div>`}
+        ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ''}
+      </div>
+      <div class="product-body">
+        <div class="product-name">${p.name}</div>
+        <div class="product-desc">${p.desc}</div>
+        <div class="product-tags">
+          <span class="tag">${p.category}</span>
+          ${(p.tags||[]).map(t=>`<span class="tag">${t}</span>`).join('')}
+        </div>
+      </div>
+    </div>
+  `).join('') : '<p style="color:var(--text-light)">Chưa có sản phẩm nào. Thêm sản phẩm ở mục Quản Lý DB.</p>';
+
+  // Admin table
+  const tbody = document.getElementById('product-admin-body');
+  tbody.innerHTML = data.map(p => `
+    <tr>
+      <td><strong>${p.name}</strong></td>
+      <td>${p.category}</td>
+      <td>${(p.files||[]).length} file(s)</td>
+      <td><button class="btn-delete" onclick="deleteItem('products',${p.id},renderProducts)">Xóa</button></td>
+    </tr>
+  `).join('');
+}
+
+function renderIngredients() {
+  const data = loadDB('ingredients');
+  const grid = document.getElementById('ingredient-grid');
+  grid.innerHTML = data.length ? data.map(i => `
+    <div class="ingredient-card">
+      <div class="ing-icon">${i.icon||'🌿'}</div>
+      <div class="ing-name">${i.name}</div>
+      <div class="ing-latin">${i.latin||''}</div>
+      <div class="ing-desc">${i.desc||''}</div>
+      <div class="ing-props">${(i.props||[]).map(p=>`<span class="ing-prop">${p}</span>`).join('')}</div>
+    </div>
+  `).join('') : '<p style="color:var(--text-light)">Chưa có thành phần.</p>';
+
+  const tbody = document.getElementById('ing-admin-body');
+  tbody.innerHTML = data.map(i => `
+    <tr>
+      <td>${i.icon}</td>
+      <td>${i.name}</td>
+      <td style="font-style:italic;font-size:0.8rem;">${i.latin||''}</td>
+      <td>${(i.props||[]).join(', ')}</td>
+      <td><button class="btn-delete" onclick="deleteItem('ingredients',${i.id},renderIngredients)">Xóa</button></td>
+    </tr>
+  `).join('');
+}
+
+function renderGuides() {
+  const data = loadDB('guides').sort((a,b)=>a.num-b.num);
+  const grid = document.getElementById('guide-grid');
+  grid.innerHTML = data.length ? data.map(g => `
+    <div class="step-card">
+      <div class="step-num">${g.num||'?'}</div>
+      <div class="step-title">${g.title}</div>
+      <div class="step-desc">${g.desc}</div>
+    </div>
+  `).join('') : '<p style="color:rgba(255,255,255,0.5)">Chưa có hướng dẫn.</p>';
+
+  const tbody = document.getElementById('guide-admin-body');
+  tbody.innerHTML = data.map(g => `
+    <tr>
+      <td>${g.num}</td>
+      <td>${g.title}</td>
+      <td>${g.desc.substring(0,60)}...</td>
+      <td><button class="btn-delete" onclick="deleteItem('guides',${g.id},renderGuides)">Xóa</button></td>
+    </tr>
+  `).join('');
+}
+
+function renderCompare() {
+  const data = loadDB('compare');
+  const tbody = document.getElementById('compare-tbody');
+  tbody.innerHTML = data.map(c => `
+    <tr>
+      <td>${c.criteria}</td>
+      <td>${c.bio}</td>
+      <td>${c.chem}</td>
+    </tr>
+  `).join('');
+
+  const atbody = document.getElementById('compare-admin-body');
+  atbody.innerHTML = data.map(c => `
+    <tr>
+      <td>${c.criteria}</td>
+      <td>${c.bio}</td>
+      <td>${c.chem}</td>
+      <td><button class="btn-delete" onclick="deleteItem('compare',${c.id},renderCompare)">Xóa</button></td>
+    </tr>
+  `).join('');
+}
+
+function renderPestAdmin() {
+  const data = loadDB('pests');
+  const tbody = document.getElementById('pest-admin-body');
+  tbody.innerHTML = data.map(p => `
+    <tr>
+      <td><strong>${p.name}</strong></td>
+      <td>${p.plant}</td>
+      <td><button class="btn-delete" onclick="deleteItem('pests',${p.id},()=>{renderPestAdmin();searchPest();})">Xóa</button></td>
+    </tr>
+  `).join('');
+}
+
+function renderHerbAdmin() {
+  const data = loadDB('herbs');
+  const tbody = document.getElementById('herb-admin-body');
+  tbody.innerHTML = data.map(h => `
+    <tr>
+      <td><strong>${h.name}</strong></td>
+      <td style="font-style:italic;font-size:0.82rem;">${h.latin||''}</td>
+      <td>${h.region||''}</td>
+      <td><button class="btn-delete" onclick="deleteItem('herbs',${h.id},()=>{renderHerbAdmin();searchHerb();})">Xóa</button></td>
+    </tr>
+  `).join('');
+}
+
+function renderStats() {
+  const p = loadDB('products').length;
+  const i = loadDB('ingredients').length;
+  const pe = loadDB('pests').length;
+  const h = loadDB('herbs').length;
+  animCount('stat-product', p);
+  animCount('stat-ing', i);
+  animCount('stat-pest', pe);
+  animCount('stat-herb', h);
+
+  const stats = document.getElementById('db-stats');
+  if(stats) stats.innerHTML = [
+    ['🧪 Sản phẩm', p], ['🌿 Thành phần', i],
+    ['📋 Hướng dẫn', loadDB('guides').length],
+    ['🐛 Sâu bệnh', pe], ['🌱 Cây thuốc', h],
+    ['⚖️ Tiêu chí so sánh', loadDB('compare').length]
+  ].map(([k,v])=>`<div style="text-align:center;background:white;padding:1rem;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.05)"><div style="font-size:1.6rem;font-weight:900;color:var(--green-mid)">${v}</div><div style="font-size:0.82rem;color:var(--text-light)">${k}</div></div>`).join('');
+}
+
+function animCount(id, target) {
+  const el = document.getElementById(id);
+  if(!el) return;
+  let cur = 0;
+  const step = Math.max(1, Math.floor(target/20));
+  const t = setInterval(()=>{ cur = Math.min(cur+step, target); el.textContent=cur; if(cur>=target) clearInterval(t); }, 50);
+}
+
+// ============================================================
+// SEARCH
+// ============================================================
+function searchPest(force) {
+  const q = (document.getElementById('pest-search').value||'').toLowerCase();
+  const data = loadDB('pests');
+  const res = q ? data.filter(p => p.name.toLowerCase().includes(q) || (p.plant||'').toLowerCase().includes(q) || (p.symptom||'').toLowerCase().includes(q)) : data;
+  document.getElementById('pest-results').innerHTML = res.length ? res.map(p => `
+    <div class="result-card" onclick="openPestModal(${p.id})">
+      <h4>🐛 ${p.name}</h4>
+      <p><strong>Cây bị hại:</strong> ${p.plant}</p>
+      <p>${(p.symptom||'').substring(0,80)}...</p>
+      <div class="result-meta">Nhấp để xem chi tiết & biện pháp xử lý</div>
+    </div>
+  `).join('') : '<p style="color:var(--text-light)">Không tìm thấy kết quả phù hợp.</p>';
+}
+
+function searchHerb() {
+  const q = (document.getElementById('herb-search').value||'').toLowerCase();
+  const data = loadDB('herbs');
+  const res = q ? data.filter(h => h.name.toLowerCase().includes(q) || (h.latin||'').toLowerCase().includes(q) || (h.uses||'').toLowerCase().includes(q)) : data;
+  document.getElementById('herb-results').innerHTML = res.length ? res.map(h => `
+    <div class="result-card" onclick="openHerbModal(${h.id})">
+      <h4>🌱 ${h.name}</h4>
+      <p style="font-style:italic;color:var(--text-light);font-size:0.82rem;">${h.latin||''}</p>
+      <p><strong>Vùng:</strong> ${h.region||'Chưa cập nhật'}</p>
+      <p>${(h.uses||'').substring(0,80)}...</p>
+    </div>
+  `).join('') : '<p style="color:var(--text-light)">Không tìm thấy kết quả phù hợp.</p>';
+}
+
+// Enter to search
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('pest-search').addEventListener('keyup', e => { if(e.key==='Enter') searchPest(); });
+  document.getElementById('herb-search').addEventListener('keyup', e => { if(e.key==='Enter') searchHerb(); });
+});
+
+// ============================================================
+// TAB
+// ============================================================
+function switchTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('tab-'+tab).classList.add('active');
+  if(tab==='pest') searchPest();
+  if(tab==='herb') searchHerb();
+}
+
+// ============================================================
+// ADD ITEMS
+// ============================================================
+function nextId(key) {
+  const data = loadDB(key);
+  return data.length ? Math.max(...data.map(d=>d.id||0))+1 : 1;
+}
+
+const pendingFiles = {};
+
+function handleFiles(key, inputId) {
+  const input = document.getElementById(inputId);
+  const files = Array.from(input.files);
+  pendingFiles[key] = pendingFiles[key] || [];
+  files.forEach(f => {
+    if(f.type.startsWith('image/')) {
+      const reader = new FileReader();
+      reader.onload = e => {
+        pendingFiles[key].push({ name: f.name, type: 'image', data: e.target.result });
+        renderFilePreviews(key);
+      };
+      reader.readAsDataURL(f);
+    } else {
+      pendingFiles[key].push({ name: f.name, type: 'file', data: null });
+      renderFilePreviews(key);
+    }
+  });
+}
+
+function renderFilePreviews(key) {
+  const wrap = document.getElementById(key+'-file-preview');
+  if(!wrap) return;
+  const files = pendingFiles[key] || [];
+  wrap.innerHTML = files.map(f =>
+    f.type==='image' ? `<img src="${f.data}" class="img-preview" title="${f.name}"/>`
+    : `<div class="file-chip">📄 ${f.name}</div>`
+  ).join('');
+}
+
+function addProduct() {
+  const name = document.getElementById('p-name').value.trim();
+  if(!name) return toast('Vui lòng nhập tên sản phẩm!', true);
+  const items = loadDB('products');
+  const imgs = (pendingFiles['p']||[]).filter(f=>f.type==='image').map(f=>f.data);
+  const files = (pendingFiles['p']||[]).filter(f=>f.type==='file').map(f=>f.name);
+  items.push({
+    id: nextId('products'),
+    name,
+    desc: document.getElementById('p-desc').value,
+    category: document.getElementById('p-cat').value,
+    tags: document.getElementById('p-tags').value.split(',').map(t=>t.trim()).filter(Boolean),
+    badge: document.getElementById('p-badge').value,
+    images: imgs, files
+  });
+  saveDB('products', items);
+  pendingFiles['p'] = [];
+  document.getElementById('p-name').value=''; document.getElementById('p-desc').value=''; document.getElementById('p-tags').value=''; document.getElementById('p-badge').value='';
+  document.getElementById('p-file-preview').innerHTML='';
+  renderProducts(); renderStats(); toast('Đã thêm sản phẩm thành công!');
+}
+
+function addIngredient() {
+  const name = document.getElementById('i-name').value.trim();
+  if(!name) return toast('Vui lòng nhập tên thành phần!', true);
+  const items = loadDB('ingredients');
+  const imgs = (pendingFiles['i']||[]).filter(f=>f.type==='image').map(f=>f.data);
+  items.push({
+    id: nextId('ingredients'),
+    name,
+    latin: document.getElementById('i-latin').value,
+    icon: document.getElementById('i-icon').value || '🌿',
+    desc: document.getElementById('i-desc').value,
+    props: document.getElementById('i-props').value.split(',').map(t=>t.trim()).filter(Boolean),
+    images: imgs
+  });
+  saveDB('ingredients', items);
+  pendingFiles['i'] = [];
+  ['i-name','i-latin','i-icon','i-desc','i-props'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('i-file-preview').innerHTML='';
+  renderIngredients(); renderStats(); toast('Đã thêm thành phần!');
+}
+
+function addGuide() {
+  const title = document.getElementById('g-title').value.trim();
+  if(!title) return toast('Vui lòng nhập tiêu đề bước!', true);
+  const items = loadDB('guides');
+  items.push({ id: nextId('guides'), num: parseInt(document.getElementById('g-num').value)||items.length+1, title, desc: document.getElementById('g-desc').value });
+  saveDB('guides', items);
+  ['g-title','g-num','g-desc'].forEach(id=>document.getElementById(id).value='');
+  renderGuides(); renderStats(); toast('Đã thêm bước hướng dẫn!');
+}
+
+function addPest() {
+  const name = document.getElementById('pe-name').value.trim();
+  if(!name) return toast('Vui lòng nhập tên sâu bệnh!', true);
+  const items = loadDB('pests');
+  const imgs = (pendingFiles['pe']||[]).filter(f=>f.type==='image').map(f=>f.data);
+  items.push({ id: nextId('pests'), name, plant: document.getElementById('pe-plant').value, symptom: document.getElementById('pe-symptom').value, treatment: document.getElementById('pe-treatment').value, images: imgs });
+  saveDB('pests', items);
+  pendingFiles['pe'] = [];
+  ['pe-name','pe-plant','pe-symptom','pe-treatment'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('pe-file-preview').innerHTML='';
+  renderPestAdmin(); renderStats(); searchPest(); toast('Đã thêm sâu bệnh!');
+}
+
+function addHerb() {
+  const name = document.getElementById('h-name').value.trim();
+  if(!name) return toast('Vui lòng nhập tên cây thuốc!', true);
+  const items = loadDB('herbs');
+  const imgs = (pendingFiles['h']||[]).filter(f=>f.type==='image').map(f=>f.data);
+  items.push({ id: nextId('herbs'), name, latin: document.getElementById('h-latin').value, region: document.getElementById('h-region').value, uses: document.getElementById('h-uses').value, images: imgs });
+  saveDB('herbs', items);
+  pendingFiles['h'] = [];
+  ['h-name','h-latin','h-region','h-uses'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('h-file-preview').innerHTML='';
+  renderHerbAdmin(); renderStats(); searchHerb(); toast('Đã thêm cây thuốc!');
+}
+
+function addCompare() {
+  const criteria = document.getElementById('c-crit').value.trim();
+  if(!criteria) return toast('Vui lòng nhập tiêu chí!', true);
+  const items = loadDB('compare');
+  items.push({ id: nextId('compare'), criteria, bio: document.getElementById('c-bio').value, chem: document.getElementById('c-chem').value });
+  saveDB('compare', items);
+  ['c-crit','c-bio','c-chem'].forEach(id=>document.getElementById(id).value='');
+  renderCompare(); toast('Đã thêm tiêu chí so sánh!');
+}
+
+function deleteItem(key, id, callback) {
+  if(!confirm('Xóa mục này?')) return;
+  const items = loadDB(key).filter(i => i.id !== id);
+  saveDB(key, items);
+  if(callback) callback();
+  renderStats();
+  toast('Đã xóa!');
+}
+
+// ============================================================
+// IMPORT / EXPORT
+// ============================================================
+function loadJsonFile(event) {
+  const file = event.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = e => { document.getElementById('import-json').value = e.target.result; };
+  reader.readAsText(file);
+}
+
+function importJSON() {
+  const raw = document.getElementById('import-json').value.trim();
+  if(!raw) return toast('Vui lòng nhập hoặc paste JSON!', true);
+  try {
+    const data = JSON.parse(raw);
+    let count = 0;
+    const keyMap = { products:'products', ingredients:'ingredients', pests:'pests', herbs:'herbs', guides:'guides', compare:'compare' };
+    Object.entries(keyMap).forEach(([jsonKey, dbKey]) => {
+      if(data[jsonKey] && Array.isArray(data[jsonKey])) {
+        const existing = loadDB(dbKey);
+        const maxId = existing.length ? Math.max(...existing.map(i=>i.id||0)) : 0;
+        const newItems = data[jsonKey].map((item,idx) => ({ ...item, id: maxId+idx+1 }));
+        saveDB(dbKey, [...existing, ...newItems]);
+        count += newItems.length;
+      }
+    });
+    document.getElementById('import-json').value = '';
+    renderAll();
+    toast(`✅ Import thành công ${count} mục!`);
+  } catch(e) {
+    toast('JSON không hợp lệ: ' + e.message, true);
+  }
+}
+
+function exportJSON() {
+  const data = {
+    products: loadDB('products'), ingredients: loadDB('ingredients'),
+    guides: loadDB('guides'), pests: loadDB('pests'),
+    herbs: loadDB('herbs'), compare: loadDB('compare'),
+    exported_at: new Date().toISOString()
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'bioleaf_database_' + new Date().toISOString().split('T')[0] + '.json';
+  a.click();
+  toast('📥 Đang tải xuống database...');
+}
+
+function showSampleJSON() {
+  const sample = {
+    products: [{ name: "Tên sản phẩm", desc: "Mô tả sản phẩm", category: "Trừ sâu", tags: ["an toàn","hữu cơ"], badge: "Mới" }],
+    ingredients: [{ name: "Tên thành phần", latin: "Tên khoa học", icon: "🌿", desc: "Mô tả", props: ["Đặc tính 1"] }],
+    pests: [{ name: "Tên sâu bệnh", plant: "Cây bị hại", symptom: "Triệu chứng", treatment: "Biện pháp trị" }],
+    herbs: [{ name: "Tên cây thuốc", latin: "Tên khoa học", region: "Vùng phân bố", uses: "Công dụng" }],
+    guides: [{ num: 1, title: "Tiêu đề bước", desc: "Nội dung hướng dẫn" }],
+    compare: [{ criteria: "Tiêu chí", bio: "✅ Sinh học", chem: "❌ Hóa học" }]
+  };
+  document.getElementById('import-json').value = JSON.stringify(sample, null, 2);
+  toast('Đã điền mẫu JSON. Hãy chỉnh sửa và nhấn Import!');
+}
+
+// ============================================================
+// MODALS
+// ============================================================
+function openProductModal(id) {
+  const p = loadDB('products').find(x=>x.id===id);
+  if(!p) return;
+  document.getElementById('modal-title').textContent = p.name;
+  document.getElementById('modal-body').innerHTML = `
+    ${p.images && p.images.length ? `<div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1rem;">${p.images.map(img=>`<img src="${img}" style="width:100%;max-height:280px;object-fit:cover;border-radius:10px;"/>`).join('')}</div>` : ''}
+    <span style="background:var(--green-pale);color:var(--green-mid);padding:4px 12px;border-radius:100px;font-size:0.8rem;font-weight:700;">${p.category}</span>
+    <p style="margin:1rem 0;color:var(--text-mid);line-height:1.8;">${p.desc}</p>
+    <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1rem;">
+      ${(p.tags||[]).map(t=>`<span style="background:var(--green-pale);color:var(--green-mid);padding:4px 12px;border-radius:100px;font-size:0.8rem;">${t}</span>`).join('')}
+    </div>
+    ${p.files && p.files.length ? `<div><strong style="font-size:0.85rem;">📎 Files đính kèm:</strong><div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.5rem;">${p.files.map(f=>`<div class="file-chip">📄 ${f}</div>`).join('')}</div></div>` : ''}
+  `;
+  openModal();
+}
+
+function openPestModal(id) {
+  const p = loadDB('pests').find(x=>x.id===id);
+  if(!p) return;
+  document.getElementById('modal-title').textContent = '🐛 ' + p.name;
+  document.getElementById('modal-body').innerHTML = `
+    ${p.images && p.images.length ? `<img src="${p.images[0]}" style="width:100%;max-height:220px;object-fit:cover;border-radius:10px;margin-bottom:1rem;"/>` : ''}
+    <p><strong>🌾 Cây bị hại:</strong> ${p.plant}</p>
+    <p style="margin:0.75rem 0;"><strong>🔍 Triệu chứng:</strong><br/><span style="color:var(--text-mid);">${p.symptom}</span></p>
+    <div style="background:var(--green-pale);padding:1rem;border-radius:10px;border-left:4px solid var(--green-bright);">
+      <strong style="color:var(--green-deep);">✅ Biện pháp phòng trị sinh học:</strong>
+      <p style="margin-top:0.5rem;color:var(--text-mid);">${p.treatment}</p>
+    </div>
+  `;
+  openModal();
+}
+
+function openHerbModal(id) {
+  const h = loadDB('herbs').find(x=>x.id===id);
+  if(!h) return;
+  document.getElementById('modal-title').textContent = '🌱 ' + h.name;
+  document.getElementById('modal-body').innerHTML = `
+    ${h.images && h.images.length ? `<img src="${h.images[0]}" style="width:100%;max-height:220px;object-fit:cover;border-radius:10px;margin-bottom:1rem;"/>` : ''}
+    <p style="font-style:italic;color:var(--text-light);margin-bottom:0.75rem;">${h.latin||''}</p>
+    <p><strong>📍 Vùng phân bố:</strong> ${h.region||'Chưa cập nhật'}</p>
+    <div style="background:var(--green-pale);padding:1rem;border-radius:10px;margin-top:0.75rem;">
+      <strong style="color:var(--green-deep);">💊 Công dụng:</strong>
+      <p style="margin-top:0.5rem;color:var(--text-mid);">${h.uses}</p>
+    </div>
+  `;
+  openModal();
+}
+
+function openModal() {
+  document.getElementById('modal-overlay').classList.add('open');
+}
+function closeModal(e) {
+  if(e.target === document.getElementById('modal-overlay')) closeModalDirect();
+}
+function closeModalDirect() {
+  document.getElementById('modal-overlay').classList.remove('open');
+}
+
+// ============================================================
+// ADMIN NAV
+// ============================================================
+function openAdmin(panelId, el) {
+  event.preventDefault();
+  document.querySelectorAll('.admin-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.admin-menu a').forEach(a=>a.classList.remove('active'));
+  document.getElementById(panelId).classList.add('active');
+  el.classList.add('active');
+}
+
+// ============================================================
+// TOAST
+// ============================================================
+function toast(msg, isError) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (isError?' error':'');
+  setTimeout(()=>{ t.className='toast'; }, 3200);
+}
+
+// ============================================================
+// NAV ACTIVE ON SCROLL
+// ============================================================
+window.addEventListener('scroll', () => {
+  const sections = ['product','ingredients','guide','compare','lookup','admin'];
+  let cur = '';
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if(el && window.scrollY >= el.offsetTop - 80) cur = id;
+  });
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#'+cur);
+  });
+});
+
+// ============================================================
+// INIT
+// ============================================================
+function renderAll() {
+  renderProducts();
+  renderIngredients();
+  renderGuides();
+  renderCompare();
+  renderPestAdmin();
+  renderHerbAdmin();
+  searchPest();
+  searchHerb();
+  renderStats();
+}
+
+seedIfEmpty();
+renderAll();
+</script>
+</body>
+</html>
